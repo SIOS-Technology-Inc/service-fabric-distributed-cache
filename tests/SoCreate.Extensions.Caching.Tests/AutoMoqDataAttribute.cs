@@ -1,6 +1,6 @@
 ﻿using AutoFixture;
 using AutoFixture.AutoMoq;
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using ServiceFabric.Mocks;
 
 namespace SoCreate.Extensions.Caching.Tests
