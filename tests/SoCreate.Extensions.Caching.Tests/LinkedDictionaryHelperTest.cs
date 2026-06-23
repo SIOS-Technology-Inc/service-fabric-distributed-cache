@@ -1,4 +1,4 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using Microsoft.ServiceFabric.Data;
 using Moq;
 using SoCreate.Extensions.Caching.ServiceFabric;
@@ -13,7 +13,7 @@ namespace SoCreate.Extensions.Caching.Tests
     public class LinkedDictionaryHelperTest
     {
         [Theory, AutoMoqData]
-        async void AddLast_AddNewItemToEndOfList_LinkOldLastItemToNewLastItem(
+        async Task AddLast_AddNewItemToEndOfList_LinkOldLastItemToNewLastItem(
             [Frozen]Mock<Func<string, Task<ConditionalValue<CachedItem>>>> getCacheItem,
             CacheStoreMetadata cacheStoreMetadata,
             ConditionalValue<CachedItem> cachedItem,
@@ -48,7 +48,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void AddLast_AddNewItemToEndOfEmptyList_ListContainsOnlyNewItem(
+        async Task AddLast_AddNewItemToEndOfEmptyList_ListContainsOnlyNewItem(
             [Frozen]Mock<Func<string, Task<ConditionalValue<CachedItem>>>> getCacheItem,
             ConditionalValue<CachedItem> cachedItem,
             CachedItem newCachedItem,
@@ -62,7 +62,7 @@ namespace SoCreate.Extensions.Caching.Tests
             getCacheItem.Setup(mock => mock(It.IsAny<string>())).ReturnsAsync(await Task.FromResult(cachedItem));
 
             var result = await linkedDictionaryHelper.AddLast(cacheStoreMetadata, newItemKey, newCachedItem, cachedValue);
-            Assert.Equal(1, result.CachedItemsToUpdate.Count);
+            Assert.Single(result.CachedItemsToUpdate);
 
             var newLastItem = result.CachedItemsToUpdate[newItemKey];
 
@@ -77,7 +77,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void Remove_OnlyItemInLinkedDictionary_SetCacheItemNotCalled(
+        async Task Remove_OnlyItemInLinkedDictionary_SetCacheItemNotCalled(
             CacheStoreMetadata cacheStoreMetadata,
             LinkedDictionaryHelper linkedDictionaryHelper)
         {
@@ -94,7 +94,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void Remove_FirstItemInLinkedDictionary_SetSecondItemToBeFirst(
+        async Task Remove_FirstItemInLinkedDictionary_SetSecondItemToBeFirst(
             [Frozen]Mock<Func<string, Task<ConditionalValue<CachedItem>>>> getCacheItem,
             CacheStoreMetadata cacheStoreMetadata,
             LinkedDictionaryHelper linkedDictionaryHelper)
@@ -126,7 +126,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void Remove_LastItemInLinkedDictionary_SetSecondItemFromLastToBeLast(
+        async Task Remove_LastItemInLinkedDictionary_SetSecondItemFromLastToBeLast(
             [Frozen]Mock<Func<string, Task<ConditionalValue<CachedItem>>>> getCacheItem,
             CacheStoreMetadata cacheStoreMetadata,
             LinkedDictionaryHelper linkedDictionaryHelper)
@@ -158,7 +158,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void Remove_MiddleItemInLinkedDictionary_ItemBeforeAndAfterNeedTobeLinked(
+        async Task Remove_MiddleItemInLinkedDictionary_ItemBeforeAndAfterNeedTobeLinked(
             [Frozen]Mock<Func<string, Task<ConditionalValue<CachedItem>>>> getCacheItem,
             CacheStoreMetadata cacheStoreMetadata,
             LinkedDictionaryHelper linkedDictionaryHelper)

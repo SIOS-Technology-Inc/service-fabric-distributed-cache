@@ -1,4 +1,4 @@
-﻿using AutoFixture.Xunit2;
+﻿using AutoFixture.Xunit3;
 using Microsoft.Extensions.Internal;
 using Microsoft.ServiceFabric.Data;
 using Microsoft.ServiceFabric.Data.Collections;
@@ -17,7 +17,7 @@ namespace SoCreate.Extensions.Caching.Tests
     public class DistributedCacheStoreServiceTest
     {
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatExistsWithSlidingExpiration_ItemIsMovedToLastItem(
+        async Task GetCachedItemAsync_GetItemThatExistsWithSlidingExpiration_ItemIsMovedToLastItem(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -44,7 +44,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatExistsWithAbsoluteExpiration_ItemIsMovedToLastItem(
+        async Task GetCachedItemAsync_GetItemThatExistsWithAbsoluteExpiration_ItemIsMovedToLastItem(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -72,7 +72,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesNotExist_NullResultReturned(
+        async Task GetCachedItemAsync_GetItemThatDoesNotExist_NullResultReturned(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -93,7 +93,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsNotAbsoluteExpired_CachedItemReturned(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsNotAbsoluteExpired_CachedItemReturned(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -115,7 +115,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsAbsoluteExpired_NullResultReturned(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsAbsoluteExpired_NullResultReturned(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -137,7 +137,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsAbsoluteExpiredDoesNotSlideTime_ExpireTimeDoesNotSlide(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsAbsoluteExpiredDoesNotSlideTime_ExpireTimeDoesNotSlide(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -164,7 +164,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsNotSlidingExpired_CachedItemReturned(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsNotSlidingExpired_CachedItemReturned(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -186,7 +186,7 @@ namespace SoCreate.Extensions.Caching.Tests
 
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsSlidingExpired_NullResultReturned(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsSlidingExpired_NullResultReturned(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -208,7 +208,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsSlidingExpired_SlidedExpirationUpdates(
+        async Task GetCachedItemAsync_GetItemThatDoesHaveKeyAndIsIsSlidingExpired_SlidedExpirationUpdates(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -239,7 +239,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void SetCachedItemAsync_AddItemsToCreateLinkedDictionary_DictionaryCreatedWithItemsLinked(
+        async Task SetCachedItemAsync_AddItemsToCreateLinkedDictionary_DictionaryCreatedWithItemsLinked(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -279,7 +279,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void RemoveCachedItemAsync_RemoveItemsFromLinkedDictionary_ListStaysLinkedTogetherAfterItemsRemoved(
+        async Task RemoveCachedItemAsync_RemoveItemsFromLinkedDictionary_ListStaysLinkedTogetherAfterItemsRemoved(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -328,7 +328,7 @@ namespace SoCreate.Extensions.Caching.Tests
         }
 
         [Theory, AutoMoqData]
-        async void RemoveCachedItemAsync_RemoveItemsFromLinkedDictionary_RemovalWorksWithMalformedMetadata(
+        async Task RemoveCachedItemAsync_RemoveItemsFromLinkedDictionary_RemovalWorksWithMalformedMetadata(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -344,14 +344,14 @@ namespace SoCreate.Extensions.Caching.Tests
             await cacheStore.SetCachedItemAsync("3", cacheValue, TimeSpan.FromSeconds(10), null);
 
             metadata["CacheStoreMetadata"] = new CacheStoreMetadata(int.MaxValue, null, "3");
-            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize();
+            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSizeAsync();
 
             metadata["CacheStoreMetadata"] = new CacheStoreMetadata(int.MaxValue, "Garbage", "3");
-            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize();
+            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSizeAsync();
         }
 
         [Theory, AutoMoqData]
-        async void RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize_RemoveItemsFromLinkedDictionary_DoesNotRemoveNonExpiredItems(
+        async Task RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize_RemoveItemsFromLinkedDictionary_DoesNotRemoveNonExpiredItems(
             [Frozen]Mock<IReliableStateManagerReplica2> stateManager,
             [Frozen]Mock<IReliableDictionary<string, CachedItem>> cacheItemDict,
             [Frozen]Mock<IReliableDictionary<string, CacheStoreMetadata>> metadataDict,
@@ -373,7 +373,7 @@ namespace SoCreate.Extensions.Caching.Tests
             }
 
             systemClock.SetupGet(m => m.UtcNow).Returns(currentTime.AddSeconds(10));
-            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize();
+            await cacheStore.RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSizeAsync();
 
             Assert.Single(cachedItems);
             Assert.Equal("1", metadata["CacheStoreMetadata"].FirstCacheKey);
@@ -403,7 +403,7 @@ namespace SoCreate.Extensions.Caching.Tests
 
             protected override int MaxCacheSizeInMegabytes => 1;
 
-            public async Task RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize()
+            public async Task RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSizeAsync()
             {
                 await RemoveLeastRecentlyUsedCacheItemWhenOverMaxCacheSize(CancellationToken.None);
             }
